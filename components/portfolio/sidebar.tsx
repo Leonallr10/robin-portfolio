@@ -82,6 +82,7 @@ export function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
               <p>- skills</p>
               <p>- achievements</p>
               <p>- resume</p>
+              <p>- education</p>
               <p>- contact</p>
             </div>
           </div>

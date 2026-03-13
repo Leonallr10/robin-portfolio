@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ReactMarkdown from "react-markdown";
 import { Send, Terminal, Circle } from "lucide-react";
 import { useChat, type Message } from "@/lib/chat-context";
 import { type ConversationTopic, conversationTopics } from "@/lib/portfolio-data";
@@ -11,6 +12,7 @@ import { ProfileIntro } from "./profile-intro";
 import { AboutSection } from "./about-section";
 import { ProjectsDisplay } from "./project-card";
 import { ExperienceTimeline } from "./experience-timeline";
+import { EducationDisplay } from "./education-display";
 import { AchievementList } from "./achievement-list";
 import { SkillGrid } from "./skill-grid";
 import { ResumeCard } from "./resume-card";
@@ -18,10 +20,11 @@ import { ContactCard } from "./contact-card";
 
 
 const topicMessages: Record<ConversationTopic, string> = {
-  intro: `> system init complete\n\nHey! I'm Leonal's portfolio assistant. I'm a Frontend Developer at Flam, building AI-powered web apps and interactive media solutions. Ask me about my projects, experience, or skills!`,
+  intro: ``,
   about: "> cat ~/about.md\n\nLet me tell you more about my journey in tech and what drives me.",
   projects: "> ls ~/projects --featured\n\nHere are some projects I've built - from ML apps to IoT devices.",
   experience: "> cat ~/experience.log\n\nMy professional journey from intern to Frontend Developer at Flam.",
+  education: "> cat ~/education.md\n\nMy educational journey from school to college.",
   achievements: "> cat ~/achievements.md\n\nMilestones I'm proud of - hackathons, certifications, and more.",
   skills: "> echo $SKILLS\n\nMy technical toolkit spans frontend, backend, ML, and IoT.",
   resume: "> cat ~/resume.pdf --summary\n\nHere's my resume with key highlights and download link.",
@@ -33,6 +36,7 @@ const topicUserQueries: Record<ConversationTopic, string> = {
   about: "Tell me more about you",
   projects: "Show me your projects",
   experience: "What's your work experience?",
+  education: "What's your educational journey?",
   achievements: "What are your achievements?",
   skills: "What are your skills?",
   resume: "Can I see your resume?",
@@ -49,6 +53,8 @@ function getContentComponent(topic: ConversationTopic) {
       return <ProjectsDisplay />;
     case "experience":
       return <ExperienceTimeline />;
+    case "education":
+      return <EducationDisplay />;
     case "achievements":
       return <AchievementList />;
     case "skills":
@@ -151,6 +157,8 @@ export function ChatWindow({ initialTopic = "intro", onTopicChange }: ChatWindow
       matchedTopic = "projects";
     } else if (input.includes("experience") || input.includes("job") || input.includes("career")) {
       matchedTopic = "experience";
+    } else if (input.includes("education") || input.includes("study") || input.includes("college") || input.includes("school")) {
+      matchedTopic = "education";
     } else if (input.includes("skill") || input.includes("tech") || input.includes("stack")) {
       matchedTopic = "skills";
     } else if (input.includes("achieve") || input.includes("award") || input.includes("certificate")) {
@@ -169,13 +177,19 @@ export function ChatWindow({ initialTopic = "intro", onTopicChange }: ChatWindow
 
     try {
       setIsTyping(true);
+
+      const historyPayload = messages.map(msg => ({
+        role: msg.role,
+        content: msg.content
+      }));
+
       const res = await fetch("/api/portfolio-ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: rawInput }),
+        body: JSON.stringify({ query: rawInput, history: historyPayload }),
       });
-      const data = (await res.json()) as { answer?: string };
-      const answer = (data.answer ?? "").trim();
+      const data = (await res.json()) as { reply?: string; answer?: string };
+      const answer = (data.reply ?? data.answer ?? "").trim();
 
       // AI responses should be data-only, so no extra topic-based UI
       addAssistantMessage(answer || rawInput);
@@ -225,6 +239,21 @@ export function ChatWindow({ initialTopic = "intro", onTopicChange }: ChatWindow
                     >
                       {getContentComponent(message.topic)}
                     </motion.div>
+                  </div>
+                ) : message.role === "assistant" ? (
+                  <div className="text-sm leading-relaxed">
+                    <ReactMarkdown
+                      components={{
+                        p: ({ node, ...props }) => <p className="mb-2 last:mb-0" {...props} />,
+                        a: ({ node, ...props }) => <a className="text-primary hover:underline underline-offset-4" target="_blank" rel="noopener noreferrer" {...props} />,
+                        ul: ({ node, ...props }) => <ul className="list-disc pl-4 mb-2 space-y-1" {...props} />,
+                        ol: ({ node, ...props }) => <ol className="list-decimal pl-4 mb-2 space-y-1" {...props} />,
+                        li: ({ node, ...props }) => <li className="" {...props} />,
+                        strong: ({ node, ...props }) => <strong className="font-semibold text-foreground" {...props} />
+                      }}
+                    >
+                      {message.content}
+                    </ReactMarkdown>
                   </div>
                 ) : (
                   <p className="text-sm leading-relaxed whitespace-pre-wrap">

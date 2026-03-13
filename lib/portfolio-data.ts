@@ -3,8 +3,8 @@ export const portfolioData = {
     name: "Leonal Robin D",
     role: "Frontend Developer & Full-Stack Engineer",
     avatar: "/avatar.jpg",
-    location: "Dindigul, Tamil Nadu",
-    bio: "Computer Science and Engineering graduate with strong expertise in Front-end & Back-end web development. Currently working as a Front-end Engineer in an R&D environment at Flam, building scalable web applications and AI-powered interactive media solutions. National-level Hackathon participant with a proven ability to solve real-world problems through innovative, collaborative engineering.",
+    location: "Dindigul, Tamil Nadu, India",
+    bio: "Hi i am Leonal Robin Computer Science and Engineering graduate with strong expertise in Front-end & Back-end web development. Currently working as a Front-end Engineer in an R&D environment at Flam, building scalable web applications and AI-powered interactive media solutions. National-level Hackathon participant with a proven ability to solve real-world problems through innovative, collaborative engineering.",
     interests: ["Web Development", "Machine Learning", "IoT", "Computer Vision"],
     education: "B.Tech CSE (2021-2025)",
   },
@@ -130,6 +130,24 @@ export const portfolioData = {
     },
   ],
 
+  education: [
+    {
+      id: 1,
+      institution: "Amrita Vishwa Vidyapeetham",
+      location: "Coimbatore, India",
+      degree: "Bachelor of Technology in Computer Science and Engineering",
+      duration: "September 2021 - May 2025",
+      courses: ["Data Structures and Algorithms", "Object Oriented Programming", "Database Systems", "Computer Networks", "Operating Systems", "Machine Learning", "Deep Learning", "IoT", "Deep Learning in Computer Vision"]
+    },
+    {
+      id: 2,
+      institution: "Achyuta Academy",
+      location: "Dindigul, India",
+      degree: "Higher Secondary School - Computer Science and Mathematics",
+      duration: "June 2020 - May 2021",
+    }
+  ],
+
   achievements: [
     {
       id: 1,
@@ -172,12 +190,12 @@ export const portfolioData = {
 
   resume: {
     highlights: [
-      "0.8+ years of professional experience in front-end development",
-      "B.Tech CSE graduate with expertise in web development",
-      "Currently working at Flam as Frontend Developer",
+      "1+ years of professional experience in SDE development as a Intern",
+      "B.Tech CSE graduate with expertise in web development and AI/ML",
+      "Currently working at Flam as Frontend R&D Developer",
       "National-level Hackathon participant and winner",
     ],
-    downloadUrl: "/resume.pdf",
+    downloadUrl: "https://drive.google.com/file/d/1yhpKceY4wyj950EB4NS4qNUd6FseUXPM/view",
   },
 };
 
@@ -185,6 +203,7 @@ export type ConversationTopic =
   | "intro"
   | "projects"
   | "experience"
+  | "education"
   | "achievements"
   | "skills"
   | "resume"
@@ -196,6 +215,7 @@ export const conversationTopics: { id: ConversationTopic; title: string; icon: s
   { id: "about", title: "About Me", icon: "user" },
   { id: "projects", title: "Projects", icon: "folder" },
   { id: "experience", title: "Experience", icon: "briefcase" },
+  { id: "education", title: "Education", icon: "school" },
   { id: "achievements", title: "Achievements", icon: "trophy" },
   { id: "skills", title: "Skills", icon: "code" },
   { id: "resume", title: "Resume", icon: "file-text" },
